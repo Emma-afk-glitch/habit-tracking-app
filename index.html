@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitTracker - Build Better Habits</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading your habits...</p>
+    </div>
+
+    <!-- Onboarding/Welcome Screens -->
+    <div id="onboarding-page" class="page hidden">
+        <div class="onboarding-container">
+            <div class="onboarding-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <h1>HabitTracker</h1>
+                </div>
+                <h2>Build Better Habits, One Day at a Time</h2>
+                <p>Transform your life with our AI-powered habit tracking system. Get personalized insights, stay motivated, and achieve your goals.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Assistant</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Progress Tracking</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bell"></i>
+                        <span>Smart Reminders</span>
+                    </div>
+                </div>
+
+                <div class="onboarding-buttons">
+                    <button class="btn btn-primary" onclick="showPage('signup-page')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="showPage('login-page')">Already have an account?</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Pages -->
+    <div id="signup-page" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-form">
+                <div class="auth-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Create Account</h2>
+                    <p>Start your habit-building journey</p>
+                </div>
+                
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="showPage('login-page')">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-page" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-form">
+                <div class="auth-header">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h2>Welcome Back</h2>
+                    <p>Continue building your habits</p>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p><a href="#" onclick="showPage('forgot-password-page')">Forgot Password?</a></p>
+                    <p>Don't have an account? <a href="#" onclick="showPage('signup-page')">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="forgot-password-page" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-form">
+                <div class="auth-header">
+                    <i class="fas fa-key"></i>
+                    <h2>Reset Password</h2>
+                    <p>Enter your email to receive reset instructions</p>
+                </div>
+                
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label for="reset-email">Email</label>
+                        <input type="email" id="reset-email" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p><a href="#" onclick="showPage('login-page')">Back to Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>HabitTracker</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item active" onclick="showPage('dashboard-page')" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" onclick="showPage('habits-page')" data-page="habits">
+                    <i class="fas fa-tasks"></i>
+                    <span>Habits</span>
+                </button>
+                <button class="nav-item" onclick="showPage('reminders-page')" data-page="reminders">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </button>
+                <button class="nav-item" onclick="showPage('stats-page')" data-page="stats">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Stats</span>
+                </button>
+                <button class="nav-item" onclick="showPage('profile-page')" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </button>
+            </div>
+            <div class="nav-user">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <div class="page-header">
+                <h1 id="dashboard-greeting">Good Morning, Emmanuel 👋</h1>
+                <button class="btn btn-primary" onclick="showPage('add-habit-page')">
+                    <i class="fas fa-plus"></i>
+                    Add New Habit
+                </button>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="current-streak">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-completed">0/0</h3>
+                            <p>Today's Habits</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-habits">0</h3>
+                            <p>Active Habits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="today-habits">
+                    <h2>Today's Habits</h2>
+                    <div id="today-habits-list" class="habits-list">
+                        <!-- Today's habits will be populated here -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="showPage('add-habit-page')">
+                            <i class="fas fa-plus"></i>
+                            Add Habit
+                        </button>
+                        <button class="action-btn" onclick="showPage('stats-page')">
+                            <i class="fas fa-chart-bar"></i>
+                            View Stats
+                        </button>
+                        <button class="action-btn" onclick="showPage('reminders-page')">
+                            <i class="fas fa-bell"></i>
+                            Set Reminder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Habit Page -->
+        <div id="add-habit-page" class="page hidden">
+            <div class="page-header">
+                <button class="btn btn-secondary" onclick="showPage('habits-page')">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+                <h1 id="habit-title">Add New Habit</h1>
+            </div>
+
+            <div class="page-content">
+                <form id="add-habit-form" class="habit-form">
+                    <div class="form-group">
+                        <label for="habit-name">Habit Name</label>
+                        <input type="text" id="habit-name" placeholder="e.g., Drink 8 glasses of water" required>
+                        <input type="text" id="habit-id" class="hidden">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habit-category">Category</label>
+                        <select id="habit-category" required>
+                            <option value="">Select a category</option>
+                            <option value="health">Health & Fitness</option>
+                            <option value="productivity">Productivity</option>
+                            <option value="learning">Learning</option>
+                            <option value="mindfulness">Mindfulness</option>
+                            <option value="social">Social</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habit-frequency">Frequency</label>
+                        <select id="habit-frequency" required>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habit-reminder">Reminder Time</label>
+                        <input type="time" id="habit-reminder">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habit-start-date">Start Date</label>
+                        <input type="date" id="habit-start-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habit-reason">Why is this important to you?</label>
+                        <textarea id="habit-reason" placeholder="Write down your motivation for this habit..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="showPage('habits-page')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="habit-button">Create Habit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Habits List Page -->
+        <div id="habits-page" class="page hidden">
+            <div class="page-header">
+                <h1>My Habits</h1>
+                <button class="btn btn-primary" onclick="showPage('add-habit-page')">
+                    <i class="fas fa-plus"></i>
+                    Add Habit
+                </button>
+            </div>
+
+            <div class="page-content">
+                <div id="habits-list" class="habits-list">
+                    <!-- Habits will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Habit Detail Page -->
+        <div id="habit-detail-page" class="page hidden">
+            <div class="page-header">
+                <button class="btn btn-secondary" onclick="showPage('habits-page')">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+                <h1 id="habit-detail-title">Habit Details</h1>
+                <div class="habit-actions">
+                    <button class="btn btn-secondary" onclick="editHabit()">
+                        <i class="fas fa-edit"></i>
+                        Edit
+                    </button>
+                    <button class="btn btn-danger" onclick="deleteHabit()">
+                        <i class="fas fa-trash"></i>
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div class="habit-detail-content">
+                    <div class="habit-info">
+                        <div class="habit-stats">
+                            <div class="stat-item">
+                                <h3 id="current-streak-detail">0</h3>
+                                <p>Current Streak</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 id="best-streak-detail">0</h3>
+                                <p>Best Streak</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 id="completion-rate">0%</h3>
+                                <p>Completion Rate</p>
+                            </div>
+                        </div>
+
+                        <div class="habit-calendar">
+                            <h3>Progress Calendar</h3>
+                            <div id="habit-calendar-view" class="calendar-view">
+                                <!-- Calendar will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Assistant Section -->
+                    <div class="ai-assistant">
+                        <div class="ai-header">
+                            <i class="fas fa-robot"></i>
+                            <h3>AI Assistant</h3>
+                        </div>
+                        
+                        <div class="ai-content">
+                            <div class="ai-message" id="ai-motivational-message">
+                                <div class="message-content">
+                                    <p>🔥 You've kept your streak for 7 days! Keep up the amazing work!</p>
+                                </div>
+                            </div>
+
+                            <div class="ai-insights">
+                                <h4>Smart Insights</h4>
+                                <div class="insight-item">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <p>You perform best in the morning. Consider moving your reminder to 8 AM.</p>
+                                </div>
+                                <div class="insight-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>Your completion rate is 85% this week - that's excellent!</p>
+                                </div>
+                            </div>
+
+                            <div class="ai-coaching">
+                                <h4>Quick Tips</h4>
+                                <div class="tip-item">
+                                    <i class="fas fa-star"></i>
+                                    <p>Try the "two-minute rule" - start with just 2 minutes of your habit.</p>
+                                </div>
+                            </div>
+
+                            <div class="ai-chat">
+                                <h4>Need encouragement or tips?</h4>
+                                <div class="chat-messages" id="ai-chat-messages">
+                                    <!-- Chat messages will appear here -->
+                                </div>
+                                <div class="chat-input">
+                                    <input type="text" id="ai-chat-input" placeholder="Ask me anything about your habit...">
+                                    <button onclick="sendAIMessage()">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders Page -->
+        <div id="reminders-page" class="page hidden">
+            <div class="page-header">
+                <h1>Reminders & Notifications</h1>
+                <button class="btn btn-primary" onclick="addReminder()">
+                    <i class="fas fa-plus"></i>
+                    Add Reminder
+                </button>
+            </div>
+
+            <div class="page-content">
+                <div class="reminders-list" id="reminders-list">
+                    <!-- Reminders will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Page -->
+        <div id="stats-page" class="page hidden">
+            <div class="page-header">
+                <h1>Progress & Analytics</h1>
+            </div>
+
+            <div class="page-content">
+                <div class="stats-overview">
+                    <div class="chart-container">
+                        <h3>Weekly Progress</h3>
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Monthly Overview</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="heatmap-container">
+                    <h3>Activity Heatmap</h3>
+                    <div id="activity-heatmap" class="heatmap">
+                        <!-- Heatmap will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page hidden">
+            <div class="page-header">
+                <h1>Profile & Settings</h1>
+            </div>
+
+            <div class="page-content">
+                <div class="profile-section">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="profile-name">Emmanuel</h3>
+                            <p id="profile-email">emmanuel@example.com</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Settings</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Daily Summary Reminder</h4>
+                                <p>Get a daily summary of your habits</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="daily-summary-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Dark Mode</h4>
+                                <p>Switch between light and dark themes</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="dark-mode-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Language</h4>
+                                <p>Choose your preferred language</p>
+                            </div>
+                            <select id="language-select">
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                                <option value="fr">Français</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-secondary" onclick="exportData()">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteAccount()">
+                            <i class="fas fa-trash"></i>
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
